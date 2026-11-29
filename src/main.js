@@ -1,3 +1,4 @@
+import { setupDialogPagination } from './dialog-pagination.js';
 import '@fontsource/cormorant-garamond/cyrillic-400.css';
 import '@fontsource/cormorant-garamond/cyrillic-500.css';
 import '@fontsource/cormorant-garamond/latin-400.css';
@@ -403,6 +404,8 @@ function initDialogs() {
   const techVkLink = document.getElementById('tech-dialog-vk-link');
   const techVkText = document.getElementById('tech-dialog-vk-text');
 
+  window.addEventListener("resize", () => { [infoDialog, techDialog].forEach(dialog => dialog._repaginate?.()); });
+
   // Fallback for browsers without native closedby="any" light dismiss
   [infoDialog, techDialog].forEach((dialog) => {
     const contentCard = dialog.firstElementChild;
@@ -436,8 +439,8 @@ function initDialogs() {
       if (!data) return;
       infoTitle.textContent = data.title;
       infoBody.textContent = data.text;
-      infoDialog.querySelector(".dialog-scroll").scrollTop = 0;
       infoDialog.showModal();
+      setupDialogPagination(infoDialog, infoBody, false);
     });
   });
 
@@ -450,8 +453,7 @@ function initDialogs() {
       techTitle.textContent = dialogTitles[id] || data.title;
       document.getElementById("tech-dialog-eyebrow").textContent = id === "learning_cex" ? "ЛИЧНОЕ ОБУЧЕНИЕ · ВАДИМ ЛИСИЦЫН" : "АВТОРСКИЙ ВИДЕОКУРС · ВАДИМ ЛИСИЦЫН";
       document.getElementById("tech-dialog-image").src = `img/optimized/${dialogImages[id] || "workshop-hands.webp"}`;
-      techDialog.querySelector(".dialog-scroll").scrollTop = 0;
-      techBody.innerHTML = data.content;
+            techBody.innerHTML = data.content;
       techYtText.innerHTML = data.linkName;
       techYtLink.setAttribute('href', data.linkUrl);
 
@@ -464,6 +466,7 @@ function initDialogs() {
       }
 
       techDialog.showModal();
+      setupDialogPagination(techDialog, techBody, true);
     });
   });
 }
