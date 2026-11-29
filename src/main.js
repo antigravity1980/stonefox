@@ -1,4 +1,3 @@
-import { setupDialogPagination } from './dialog-pagination.js';
 import '@fontsource/cormorant-garamond/cyrillic-400.css';
 import '@fontsource/cormorant-garamond/cyrillic-500.css';
 import '@fontsource/cormorant-garamond/latin-400.css';
@@ -128,6 +127,25 @@ TECH_POPUPS.learning_cex.title = 'Индивидуальное обучение'
 TECH_POPUPS.learning_cex.content = `<p>Вы можете приехать ко мне в мастерскую или пригласить меня к себе. Вместе разберём вашу задачу и пройдём весь процесс: от изготовления формы до готового изделия.</p><h3>Как проходит обучение</h3><p>Заранее подберём и закажем материалы. На практике я покажу каждый этап, помогу разобраться с оборудованием и поделюсь рабочими приёмами. По моему опыту, для начального обучения обычно достаточно 6–8 дней.</p><p>Напишите мне, чтобы обсудить вашу идею, место проведения и стоимость.</p>`;
 const dialogTitles = {making_umivalnik:'Изделия под мрамор и малахит', lityo_pvx:'Эластичные формы из ПВХ', gibkiy_kamen:'Гибкий камень', making_podoshvi:'Подошвы и пресс-формы', razduv_emkosti:'Формы для пластиковых ёмкостей', pilnik_shrusa:'Полиуретановые детали'};
 const dialogImages = {making_moiki:'newworks_slider/2.webp', making_umivalnik:'newworks_slider/8.webp', lityo_pvx:'whatudo/3.webp', gibkiy_kamen:'whatudo/6.webp', learning_cex:'master-video.webp'};
+
+// Short descriptions keep the complete offer visible in a single dialog.
+const infoSummaries = {
+  '3d_developing': ['3D-модели по вашим эскизам', 'Разработаю 3D-модель по вашему эскизу или идее и помогу изготовить макет на ЧПУ или 3D-принтере. По нему можно создать форму для дальнейшего производства.'],
+  izdeliya: ['Изделия и формы на заказ', 'Изготовлю изделие из искусственного камня, полимеров или гипса по вашему эскизу. Разработаю макет и форму с учётом вашей задачи.'],
+  sculptures: ['Скульптуры по индивидуальному заказу', 'Создам скульптуру по фотографии, 3D-скану или эскизу. Возможны разные каменные фактуры и тиражирование; размер изделия — до 1,5 метра.'],
+  formovka: ['Вакуумная формовка', 'Изготовлю матрицы для вакуумной формовки пластиковых деталей и изделий. Помогу разобраться с оборудованием и технологией; возможно индивидуальное обучение.'],
+  pressforms: ['Пресс-формы для обуви', 'Изготовлю пресс-формы из полимеркерамики и экструдер для производства подошв и других изделий из полимеров. Обсудим оборудование под вашу задачу.'],
+};
+const techSummaries = {
+  making_moiki: 'Около 25 часов видео о столешницах, мойках и формах: материалы, заливка, фактуры под мрамор и оникс, оборудование и практические нюансы. Включены дополнительные курсы и поддержка после обучения.',
+  making_umivalnik: 'Технология изделий с фактурой мрамора, малахита и других камней: смеси на белом цементе, узоры и изготовление эластичных и жёстких форм. 15 часов видео и дальнейшая поддержка.',
+  lityo_pvx: 'Пошаговая технология изготовления эластичных форм из ПВХ для камня, гипса и других материалов. В курсе — состав, процесс изготовления и контакты поставщиков. Материал можно переплавлять и использовать снова.',
+  gibkiy_kamen: 'Рецептура и изготовление гладкого и рельефного гибкого камня, а также эластичной формы для него. Мастер-класс доступен бесплатно на YouTube.',
+  making_podoshvi: 'Изготовление пресс-формы из полимеркерамики и экструдера для производства подошв. В курсе — работа с полимерами, контакты поставщиков и дополнительные уроки по полиуретану. Продолжительность — 11 часов.',
+  razduv_emkosti: 'Показываю изготовление разъёмной формы и оборудования для раздува полиэтиленовой ёмкости на примере небольшой бочки. Продолжительность видеокурса — 1,5 часа.',
+  pilnik_shrusa: 'Изготовление формы и литьё пыльников, втулок и манжет из полиуретана. Разбираю заливку и литьё под давлением, оборудование и материалы. Продолжительность — 2,5 часа.',
+  learning_cex: 'Вы можете приехать в мою мастерскую или пригласить меня к себе. Вместе изготовим форму и изделие, разберём материалы и оборудование. Начальное обучение обычно занимает 6–8 дней.',
+};
 
 function initHeaderAccordions() {
   const triggers = Array.from(document.querySelectorAll('.accordion-trigger'));
@@ -411,7 +429,6 @@ function initDialogs() {
   const techVkLink = document.getElementById('tech-dialog-vk-link');
   const techVkText = document.getElementById('tech-dialog-vk-text');
 
-  window.addEventListener("resize", () => { [infoDialog, techDialog].forEach(dialog => dialog._repaginate?.()); });
 
   // Fallback for browsers without native closedby="any" light dismiss
   [infoDialog, techDialog].forEach((dialog) => {
@@ -444,10 +461,10 @@ function initDialogs() {
       const id = btn.getAttribute('data-popup');
       const data = INFO_POPUPS[id];
       if (!data) return;
-      infoTitle.textContent = data.title;
-      infoBody.textContent = data.text;
+      const summary = infoSummaries[id];
+      infoTitle.textContent = summary?.[0] || data.title;
+      infoBody.textContent = summary?.[1] || data.text;
       infoDialog.showModal();
-      setupDialogPagination(infoDialog, infoBody, false);
     });
   });
 
@@ -460,20 +477,20 @@ function initDialogs() {
       techTitle.textContent = dialogTitles[id] || data.title;
       document.getElementById("tech-dialog-eyebrow").textContent = id === "learning_cex" ? "ЛИЧНОЕ ОБУЧЕНИЕ · ВАДИМ ЛИСИЦЫН" : "АВТОРСКИЙ ВИДЕОКУРС · ВАДИМ ЛИСИЦЫН";
       document.getElementById("tech-dialog-image").src = `img/optimized/${dialogImages[id] || "workshop-hands.webp"}`;
-            techBody.innerHTML = data.content;
-      techYtText.innerHTML = data.linkName;
+      techBody.textContent = techSummaries[id] || data.content;
+      techYtText.textContent = 'Смотреть на YouTube';
       techYtLink.setAttribute('href', data.linkUrl);
+      techDialog.querySelector('.dialog-videos').hidden = false;
 
       if (data.vklinkUrl) {
         techVkWrap.style.display = '';
-        techVkText.innerHTML = data.vklinkName;
+        techVkText.textContent = 'Смотреть во ВКонтакте';
         techVkLink.setAttribute('href', data.vklinkUrl);
       } else {
         techVkWrap.style.display = 'none';
       }
 
       techDialog.showModal();
-      setupDialogPagination(techDialog, techBody, true);
     });
   });
 }
