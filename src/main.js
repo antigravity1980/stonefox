@@ -17,12 +17,12 @@ const MY_WORKS_SLIDES = [
   1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
   13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
 ].map((num, idx) => ({
-  src: `img/slider/${num}.jpg`,
+  src: `img/optimized/slider/${num}.webp`,
   alt: `Работа ${idx + 1}`,
 }));
 
 const NEW_WORKS_SLIDES = Array.from({ length: 24 }, (_, idx) => ({
-  src: `img/newworks_slider/${idx + 1}.jpg`,
+  src: `img/optimized/newworks_slider/${idx + 1}.webp`,
   alt: `Новая работа ${idx + 1}`,
 }));
 
@@ -212,7 +212,8 @@ function initGallery(root, slides, navMode) {
     slide.setAttribute('aria-roledescription', 'slide');
 
     const img = document.createElement('img');
-    img.decoding = 'sync';
+    img.decoding = 'async';
+    img.loading = 'lazy';
     slide.appendChild(img);
     shaft.appendChild(slide);
     return { slide, img };
@@ -244,10 +245,10 @@ function initGallery(root, slides, navMode) {
       const inner = document.createElement('div');
       inner.className = 'gallery__thumb-inner';
       const thumbImg = document.createElement('img');
-      thumbImg.src = item.src;
+      thumbImg.src = item.src.replace("optimized/", "thumbs/");
       thumbImg.alt = '';
-      thumbImg.loading = idx < 14 ? 'eager' : 'lazy';
-      thumbImg.decoding = 'sync';
+      thumbImg.loading = 'lazy';
+      thumbImg.decoding = 'async';
       inner.appendChild(thumbImg);
       marker.appendChild(inner);
     } else {
