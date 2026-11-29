@@ -208,6 +208,12 @@ function initGallery(root, slides, navMode) {
   navShaft.className = 'gallery__nav-shaft';
   nav.appendChild(navShaft);
 
+  const fullPhoto = document.createElement('a');
+  fullPhoto.className = 'gallery__full-photo';
+  fullPhoto.target = '_blank';
+  fullPhoto.rel = 'noopener noreferrer';
+  fullPhoto.textContent = 'Открыть фото целиком';
+  root.appendChild(fullPhoto);
   let activeIndex = 0;
   let isAnimating = false;
   const wrapIndex = (i) => ((i % slides.length) + slides.length) % slides.length;
@@ -228,6 +234,7 @@ function initGallery(root, slides, navMode) {
   });
 
   function renderWindow() {
+    fullPhoto.href = slides[activeIndex].src.replace("optimized/", "").replace(/\.webp$/, ".jpg");
     const indices = [wrapIndex(activeIndex - 1), activeIndex, wrapIndex(activeIndex + 1)];
     indices.forEach((slideIdx, slotIdx) => {
       const { slide, img } = frameSlots[slotIdx];
