@@ -1,3 +1,7 @@
+import '@fontsource/cormorant-garamond/cyrillic-400.css';
+import '@fontsource/cormorant-garamond/cyrillic-500.css';
+import '@fontsource/cormorant-garamond/latin-400.css';
+import '@fontsource/cormorant-garamond/latin-500.css';
 import '@fontsource/manrope/cyrillic-400.css';
 import '@fontsource/manrope/cyrillic-500.css';
 import '@fontsource/manrope/cyrillic-600.css';
@@ -5,12 +9,6 @@ import '@fontsource/manrope/cyrillic-700.css';
 import '@fontsource/manrope/latin-400.css';
 import '@fontsource/manrope/latin-600.css';
 import '@fontsource/manrope/latin-700.css';
-import '@fontsource/merriweather/cyrillic-400.css';
-import '@fontsource/merriweather/cyrillic-700.css';
-import '@fontsource/merriweather/cyrillic-800.css';
-import '@fontsource/merriweather/latin-400.css';
-import '@fontsource/merriweather/latin-700.css';
-import '@fontsource/merriweather/latin-800.css';
 import './styles.css';
 
 const MY_WORKS_SLIDES = [
@@ -120,6 +118,10 @@ const TECH_POPUPS = {
     linkUrl: 'https://www.youtube.com/watch?v=kKmXTN3nvTI',
   },
 };
+
+// Present the main course as a readable programme while keeping its original details.
+TECH_POPUPS.making_moiki.title = 'Искусственный камень: от формы до изделия';
+TECH_POPUPS.making_moiki.content = `<p>В этом видеокурсе я показываю, как своими руками изготовить столешницу, мойку и умывальник из искусственного камня. В уроках делюсь не только последовательностью работы, но и практическими нюансами, которые узнал в мастерской.</p><h3>Что входит в обучение</h3><ul><li>Две технологии изготовления столешницы.</li><li>Изготовление двухсторонней матрицы кухонной мойки, форм умывальников и вазы.</li><li>Работа с разделительными составами, наполнителями и фактурами под мрамор и оникс.</li><li>Полный цикл заливки и извлечения двух умывальников из формы.</li><li>Устройство вакуумного миксера и вибростола.</li></ul><p>Продолжительность видеокурсов — около 25 часов. Ссылки на видео отправляю по электронной почте; после обучения остаюсь на связи. Дополнительно включены видеокурсы по работе с полиуретаном и силиконом, а также по изготовлению стола с деревянными слэбами в прозрачном полимере.</p><p>Возможно обучение в моей мастерской или выезд к вам. Чтобы узнать стоимость и подобрать формат, напишите мне — буду рад ответить на вопросы.</p>`;
 
 function initHeaderAccordions() {
   const triggers = Array.from(document.querySelectorAll('.accordion-trigger'));
