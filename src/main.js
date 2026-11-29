@@ -465,7 +465,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initGallery(worksGallery, MY_WORKS_SLIDES, 'dots');
   }
 
-  const newWorksGallery = document.querySelector('#mynewworks [data-gallery]');
+  const newWorksGallery = document.querySelector('#gallery [data-gallery]');
   if (newWorksGallery) {
     initGallery(newWorksGallery, NEW_WORKS_SLIDES, 'thumbs');
   }
