@@ -123,6 +123,11 @@ const TECH_POPUPS = {
 TECH_POPUPS.making_moiki.title = 'Искусственный камень: от формы до изделия';
 TECH_POPUPS.making_moiki.content = `<p>В этом видеокурсе я показываю, как своими руками изготовить столешницу, мойку и умывальник из искусственного камня. В уроках делюсь не только последовательностью работы, но и практическими нюансами, которые узнал в мастерской.</p><h3>Что входит в обучение</h3><ul><li>Две технологии изготовления столешницы.</li><li>Изготовление двухсторонней матрицы кухонной мойки, форм умывальников и вазы.</li><li>Работа с разделительными составами, наполнителями и фактурами под мрамор и оникс.</li><li>Полный цикл заливки и извлечения двух умывальников из формы.</li><li>Устройство вакуумного миксера и вибростола.</li></ul><p>Продолжительность видеокурсов — около 25 часов. Ссылки на видео отправляю по электронной почте; после обучения остаюсь на связи. Дополнительно включены видеокурсы по работе с полиуретаном и силиконом, а также по изготовлению стола с деревянными слэбами в прозрачном полимере.</p><p>Возможно обучение в моей мастерской или выезд к вам. Чтобы узнать стоимость и подобрать формат, напишите мне — буду рад ответить на вопросы.</p>`;
 
+TECH_POPUPS.learning_cex.title = 'Индивидуальное обучение';
+TECH_POPUPS.learning_cex.content = `<p>Вы можете приехать ко мне в мастерскую или пригласить меня к себе. Вместе разберём вашу задачу и пройдём весь процесс: от изготовления формы до готового изделия.</p><h3>Как проходит обучение</h3><p>Заранее подберём и закажем материалы. На практике я покажу каждый этап, помогу разобраться с оборудованием и поделюсь рабочими приёмами. По моему опыту, для начального обучения обычно достаточно 6–8 дней.</p><p>Напишите мне, чтобы обсудить вашу идею, место проведения и стоимость.</p>`;
+const dialogTitles = {making_umivalnik:'Изделия под мрамор и малахит', lityo_pvx:'Эластичные формы из ПВХ', gibkiy_kamen:'Гибкий камень', making_podoshvi:'Подошвы и пресс-формы', razduv_emkosti:'Формы для пластиковых ёмкостей', pilnik_shrusa:'Полиуретановые детали'};
+const dialogImages = {making_moiki:'newworks_slider/2.webp', making_umivalnik:'newworks_slider/8.webp', lityo_pvx:'whatudo/3.webp', gibkiy_kamen:'whatudo/6.webp', learning_cex:'master-video.webp'};
+
 function initHeaderAccordions() {
   const triggers = Array.from(document.querySelectorAll('.accordion-trigger'));
 
@@ -431,6 +436,7 @@ function initDialogs() {
       if (!data) return;
       infoTitle.textContent = data.title;
       infoBody.textContent = data.text;
+      infoDialog.querySelector(".dialog-scroll").scrollTop = 0;
       infoDialog.showModal();
     });
   });
@@ -441,7 +447,10 @@ function initDialogs() {
       const id = trigger.getAttribute('data-popup-tech-id');
       const data = TECH_POPUPS[id];
       if (!data) return;
-      techTitle.innerHTML = data.title;
+      techTitle.textContent = dialogTitles[id] || data.title;
+      document.getElementById("tech-dialog-eyebrow").textContent = id === "learning_cex" ? "ЛИЧНОЕ ОБУЧЕНИЕ · ВАДИМ ЛИСИЦЫН" : "АВТОРСКИЙ ВИДЕОКУРС · ВАДИМ ЛИСИЦЫН";
+      document.getElementById("tech-dialog-image").src = `img/optimized/${dialogImages[id] || "workshop-hands.webp"}`;
+      techDialog.querySelector(".dialog-scroll").scrollTop = 0;
       techBody.innerHTML = data.content;
       techYtText.innerHTML = data.linkName;
       techYtLink.setAttribute('href', data.linkUrl);
