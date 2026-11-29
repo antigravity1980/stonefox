@@ -234,7 +234,7 @@ function initGallery(root, slides, navMode) {
   });
 
   function renderWindow() {
-    fullPhoto.href = slides[activeIndex].src.replace("optimized/", "").replace(/\.webp$/, ".jpg");
+    fullPhoto.href = slides[activeIndex].src;
     const indices = [wrapIndex(activeIndex - 1), activeIndex, wrapIndex(activeIndex + 1)];
     indices.forEach((slideIdx, slotIdx) => {
       const { slide, img } = frameSlots[slotIdx];
