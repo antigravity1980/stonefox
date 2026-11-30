@@ -499,6 +499,60 @@ function initGallery(root, slides, navMode) {
   });
 }
 
+function initVideoPlayer() {
+  const video = document.querySelector('.video-wrap video');
+  if (!video) return;
+  const player = document.createElement('div');
+  player.className = 'video-player';
+  video.before(player);
+  player.append(video);
+  const controls = document.createElement('div');
+  controls.className = 'video-controls';
+  controls.innerHTML = `<button type="button" class="video-control video-toggle" aria-label="Воспроизвести"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="video-play-icon" d="M8 5v14l11-7z"/><path class="video-pause-icon" d="M7 5h3v14H7zm7 0h3v14h-3z"/></svg></button><span class="video-time">0:00 / 0:00</span><input class="video-seek" type="range" min="0" max="1000" value="0" aria-label="Позиция воспроизведения"><button type="button" class="video-control video-mute" aria-label="Выключить звук"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12-1a5 5 0 0 1 0 8m2-11a9 9 0 0 1 0 14"/></svg></button><input class="video-volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Громкость"><button type="button" class="video-control video-fullscreen" aria-label="На весь экран"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>`;
+  const largePlay = document.createElement('button');
+  largePlay.type = 'button';
+  largePlay.className = 'video-large-play';
+  largePlay.setAttribute('aria-label', 'Воспроизвести видео');
+  largePlay.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  player.append(largePlay, controls);
+  const toggle = controls.querySelector('.video-toggle');
+  const seek = controls.querySelector('.video-seek');
+  const volume = controls.querySelector('.video-volume');
+  const mute = controls.querySelector('.video-mute');
+  const fullscreen = controls.querySelector('.video-fullscreen');
+  const time = controls.querySelector('.video-time');
+  const formatTime = (value) => { const s = Number.isFinite(value) ? Math.floor(value) : 0; return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+  const update = () => {
+    player.classList.toggle('is-playing', !video.paused);
+    toggle.setAttribute('aria-label', video.paused ? 'Воспроизвести' : 'Пауза');
+    largePlay.setAttribute('aria-label', video.paused ? 'Воспроизвести видео' : 'Пауза');
+    time.textContent = `${formatTime(video.currentTime)} / ${formatTime(video.duration)}`;
+    seek.value = video.duration ? String(Math.round(video.currentTime / video.duration * 1000)) : '0';
+    seek.style.setProperty('--progress', `${Number(seek.value) / 10}%`);
+    mute.setAttribute('aria-label', video.muted || video.volume === 0 ? 'Включить звук' : 'Выключить звук');
+    mute.classList.toggle('is-muted', video.muted || video.volume === 0);
+    volume.value = video.muted ? '0' : String(video.volume);
+  };
+  const togglePlayback = () => { if (video.paused) video.play().catch(() => { video.controls = true; player.classList.remove('is-custom'); }); else video.pause(); };
+  toggle.addEventListener('click', togglePlayback);
+  largePlay.addEventListener('click', togglePlayback);
+  video.addEventListener('click', togglePlayback);
+  seek.addEventListener('input', () => { if (Number.isFinite(video.duration)) video.currentTime = Number(seek.value) / 1000 * video.duration; });
+  mute.addEventListener('click', () => { video.muted = !video.muted; });
+  volume.addEventListener('input', () => { video.volume = Number(volume.value); video.muted = false; });
+  if ((!document.fullscreenEnabled || !player.requestFullscreen) && !video.webkitEnterFullscreen) fullscreen.hidden = true;
+  fullscreen.addEventListener('click', () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (document.fullscreenEnabled && player.requestFullscreen) player.requestFullscreen().catch(() => { fullscreen.hidden = true; });
+    else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+  });
+  document.addEventListener('fullscreenchange', () => fullscreen.setAttribute('aria-label', document.fullscreenElement === player ? 'Выйти из полного экрана' : 'На весь экран'));
+  ['play', 'pause', 'timeupdate', 'durationchange', 'volumechange', 'ended'].forEach((event) => video.addEventListener(event, update));
+  player.classList.add('is-custom');
+  video.controls = false;
+  update();
+}
+
 function initDialogs() {
   const infoDialog = document.getElementById('info-dialog');
   const infoTitle = document.getElementById('info-dialog-title');
@@ -582,6 +636,7 @@ function initDialogs() {
 
 document.addEventListener('DOMContentLoaded', () => {
   initHeaderAccordions();
+  initVideoPlayer();
 
   const worksGallery = document.querySelector('#myworks [data-gallery]');
   if (worksGallery) {
