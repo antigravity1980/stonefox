@@ -115,3 +115,10 @@ dialog.modal-dialog{width:min(1080px,calc(100% - 48px));max-width:none;height:mi
  .dialog-main:has(.dialog-videos:not([hidden])) .dialog-videos{grid-column:2;grid-row:2;margin-top:clamp(12px,2vh,20px)}
 }
 
+
+/* Size images against the dialog's capped height, not the full screen. */
+@media(min-width:701px){
+ .dialog-main:not(:has(.dialog-videos:not([hidden]))) .dialog-visual{width:min(100%, calc(max(180px, min(820px, 100dvh - 56px) - 350px) * 4 / 3))}
+ .dialog-main:has(.dialog-videos:not([hidden])) .dialog-visual{width:min(100%, calc(max(180px, min(820px, 100dvh - 56px) - 390px) * 4 / 3))}
+}
+
