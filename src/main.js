@@ -312,7 +312,8 @@ function initGallery(root, slides, navMode) {
 
     const img = document.createElement('img');
     img.decoding = 'async';
-    img.loading = 'lazy';
+    // Adjacent frames must be ready before a transition starts.
+    img.loading = 'eager';
     slide.appendChild(img);
     shaft.appendChild(slide);
     return { slide, img };
@@ -405,9 +406,17 @@ function initGallery(root, slides, navMode) {
     isAnimating = false;
   }
 
-  function goStep(dir) {
+  async function goStep(dir) {
     if (isAnimating) return;
+    isAnimating = true;
     const nextIdx = wrapIndex(activeIndex + dir);
+    const nextImage = frameSlots[dir > 0 ? 2 : 0].img;
+    try {
+      await nextImage.decode();
+    } catch {
+      isAnimating = false;
+      return;
+    }
     syncActiveMarker(nextIdx, true);
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduced) {
@@ -415,7 +424,6 @@ function initGallery(root, slides, navMode) {
       return;
     }
 
-    isAnimating = true;
     shaft.classList.add('is-animating');
     shaft.style.transform = `translate3d(${dir > 0 ? '-100%' : '100%'}, 0, 0)`;
     const onDone = () => {
@@ -431,7 +439,7 @@ function initGallery(root, slides, navMode) {
     }, 750);
   }
 
-  function goTo(index) {
+  async function goTo(index) {
     const target = wrapIndex(index);
     if (target === activeIndex || isAnimating) return;
     const forwardDist = (target - activeIndex + slides.length) % slides.length;
@@ -441,7 +449,15 @@ function initGallery(root, slides, navMode) {
     } else if (backwardDist === 1) {
       goStep(-1);
     } else {
-      finishTransition(target);
+      isAnimating = true;
+      const image = new Image();
+      image.src = slides[target].src;
+      try {
+        await image.decode();
+        finishTransition(target);
+      } catch {
+        isAnimating = false;
+      }
     }
   }
 

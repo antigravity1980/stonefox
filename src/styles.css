@@ -159,3 +159,8 @@ a:focus-visible,button:focus-visible{outline:2px solid #268e13;outline-offset:4p
 .gallery__counter{display:inline-block;margin:15px 22px 0 0;color:#536a58;font-size:12px;font-weight:700;letter-spacing:.09em;font-variant-numeric:tabular-nums}
 .gallery__dot-btn:focus-visible{outline:2px solid #268e13;outline-offset:1px}
 @media(prefers-reduced-motion:reduce){.gallery__dot{transition:none}}
+
+/* Keep neighbouring slides visible inside the moving strip; the track clips the edges. */
+.gallery__shaft{overflow:visible}
+.gallery__track{overflow:hidden}
+
