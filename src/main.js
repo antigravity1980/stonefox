@@ -19,8 +19,8 @@ const MY_WORKS_SLIDES = [
   alt: `Работа ${idx + 1}`,
 }));
 
-const NEW_WORKS_SLIDES = Array.from({ length: 24 }, (_, idx) => ({
-  src: `img/optimized/newworks_slider/${idx + 1}.webp`,
+const NEW_WORKS_SLIDES = Array.from({ length: 24 }, (_, idx) => idx + 1).filter((num) => num !== 21).map((num, idx) => ({
+  src: `img/optimized/newworks_slider/${num}.webp`,
   alt: `Новая работа ${idx + 1}`,
 }));
 
