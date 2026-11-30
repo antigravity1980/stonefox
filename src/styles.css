@@ -149,3 +149,13 @@ a:focus-visible,button:focus-visible{outline:2px solid #268e13;outline-offset:4p
 @media(max-width:700px){.gallery__arrow{width:42px;height:42px}.gallery__arrow--prev{left:12px}.gallery__arrow--next{right:12px}.gallery__arrow:after{right:12px}.gallery__arrow--prev:after{left:12px;right:auto}.gallery__autoplay{margin-left:16px}}
 @media(prefers-reduced-motion:reduce){.gallery__shaft.is-animating,.gallery__arrow{transition:none}}
 .gallery__arrow--prev:before,.gallery__arrow--next:before{content:"";font-size:0}
+
+/* Quiet pagination replaces the thumbnail strip in both galleries. */
+.gallery__nav--dots{overflow:visible;padding:14px 0 0}
+.gallery__nav--dots .gallery__nav-shaft{min-width:0;justify-content:center;flex-wrap:wrap;gap:0}
+.gallery__dot-btn{width:22px;height:32px;display:grid;place-items:center;border-radius:3px}
+.gallery__dot{width:5px;height:5px;border-radius:99px;background:#a6b5a8;transition:width .2s,background-color .2s}
+.gallery__dot-btn[aria-current=true] .gallery__dot{width:17px;height:5px;background:#3b9c28}
+.gallery__counter{display:inline-block;margin:15px 22px 0 0;color:#536a58;font-size:12px;font-weight:700;letter-spacing:.09em;font-variant-numeric:tabular-nums}
+.gallery__dot-btn:focus-visible{outline:2px solid #268e13;outline-offset:1px}
+@media(prefers-reduced-motion:reduce){.gallery__dot{transition:none}}

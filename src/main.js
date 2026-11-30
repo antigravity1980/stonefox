@@ -248,6 +248,10 @@ function initGallery(root, slides, navMode) {
   const prevBtn = root.querySelector('[data-gallery-prev]');
   const nextBtn = root.querySelector('[data-gallery-next]');
   const statusEl = root.querySelector('[data-gallery-status]');
+  if (navMode === 'dots') {
+    nav.classList.remove('gallery__nav--thumbs');
+    nav.classList.add('gallery__nav--dots');
+  }
 
   const shaft = document.createElement('div');
   shaft.className = 'gallery__shaft';
@@ -257,6 +261,11 @@ function initGallery(root, slides, navMode) {
   navShaft.className = 'gallery__nav-shaft';
   nav.appendChild(navShaft);
 
+  const counter = document.createElement('span');
+  counter.className = 'gallery__counter';
+  counter.setAttribute('aria-hidden', 'true');
+  counter.textContent = `01 / ${String(slides.length).padStart(2, '0')}`;
+  root.appendChild(counter);
   const fullPhoto = document.createElement('a');
   fullPhoto.className = 'gallery__full-photo';
   fullPhoto.target = '_blank';
@@ -385,6 +394,7 @@ function initGallery(root, slides, navMode) {
 
   function finishTransition(newIndex) {
     activeIndex = newIndex;
+    counter.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
     shaft.classList.remove('is-animating');
     shaft.style.transform = 'translate3d(0, 0, 0)';
     renderWindow();
@@ -564,7 +574,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const newWorksGallery = document.querySelector('#gallery [data-gallery]');
   if (newWorksGallery) {
-    initGallery(newWorksGallery, NEW_WORKS_SLIDES, 'thumbs');
+    initGallery(newWorksGallery, NEW_WORKS_SLIDES, 'dots');
   }
 
   initDialogs();
