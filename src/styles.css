@@ -191,3 +191,5 @@ a:focus-visible,button:focus-visible{outline:2px solid #268e13;outline-offset:4p
 @media(max-width:600px){.video-player.is-custom .video-controls{gap:7px;padding:20px 9px 9px}.video-control{width:29px;height:29px}.video-time{font-size:10px}.video-volume{width:35px}.video-player.is-custom .video-large-play{width:58px;height:58px;padding:17px}}
 @media(prefers-reduced-motion:reduce){.video-large-play{transition:none!important}}
 .video-control[hidden]{display:none!important}
+
+.footer h2 span{color:var(--brand-green)}
