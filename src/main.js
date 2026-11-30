@@ -148,7 +148,13 @@ function setDialogVisual(dialog, id) {
   const image = `img/optimized/${path}`;
   document.getElementById(`${prefix}-dialog-image`).src = image;
   const visual = document.getElementById(`${prefix}-dialog-visual`);
-  visual.src = image;
+  const mainImages = {
+    '3d_developing': 'dialogs/3d.webp',
+    sculptures: 'slider/19.webp',
+    razduv_emkosti: 'dialogs/container.webp',
+    learning_cex: 'master-video.webp',
+  };
+  visual.src = `img/optimized/${mainImages[id] || path}`;
   visual.alt = caption;
   document.getElementById(`${prefix}-dialog-caption`).textContent = caption;
 }

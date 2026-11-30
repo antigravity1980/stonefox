@@ -77,3 +77,10 @@ dialog.modal-dialog{width:min(1080px,calc(100% - 48px));max-width:none;height:mi
 .dialog-visual img[src$='master-video.webp'],.dialog-visual img[src$='slider/19.webp'],.dialog-visual img[src$='dialogs/container.webp'],.dialog-aside img[src$='master-video.webp'],.dialog-aside img[src$='slider/19.webp'],.dialog-aside img[src$='dialogs/container.webp']{object-position:center top}
 
 .dialog-visual img[src$='master-video.webp'],.dialog-visual img[src$='slider/19.webp'],.dialog-visual img[src$='dialogs/container.webp'],.dialog-aside img[src$='master-video.webp'],.dialog-aside img[src$='slider/19.webp'],.dialog-aside img[src$='dialogs/container.webp']{object-fit:contain;object-position:center;background:#263a2e}
+
+/* Show the main dialog photograph in a compact 4:3 frame. */
+.dialog-visual{width:min(100%, 45vh, 460px);height:auto;aspect-ratio:4 / 3;flex:none}
+.dialog-visual img[src]{object-fit:cover;object-position:center;background:transparent}
+@media(max-height:700px) and (min-width:701px){.dialog-visual{width:min(100%, 40vh, 400px);height:auto;aspect-ratio:4 / 3}}
+@media(max-width:700px) and (min-height:760px){.dialog-visual{width:min(100%, 30vh, 320px);height:auto;aspect-ratio:4 / 3}}
+
