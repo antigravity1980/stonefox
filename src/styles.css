@@ -72,3 +72,8 @@ dialog.modal-dialog{width:min(1080px,calc(100% - 48px));max-width:none;height:mi
 @media(max-width:700px) and (min-height:760px){.dialog-visual{display:block;height:100px;margin-top:14px}.dialog-visual figcaption{padding:5px 8px;font-size:9px}.dialog-videos{margin-top:10px;padding-top:9px}}
 
 .dialog-visual img[src$='dialogs/3d.webp']{object-fit:contain;background:#252b27}
+
+/* Keep faces visible when wide dialog images are cropped. */
+.dialog-visual img[src$='master-video.webp'],.dialog-visual img[src$='slider/19.webp'],.dialog-visual img[src$='dialogs/container.webp'],.dialog-aside img[src$='master-video.webp'],.dialog-aside img[src$='slider/19.webp'],.dialog-aside img[src$='dialogs/container.webp']{object-position:center top}
+
+.dialog-visual img[src$='master-video.webp'],.dialog-visual img[src$='slider/19.webp'],.dialog-visual img[src$='dialogs/container.webp'],.dialog-aside img[src$='master-video.webp'],.dialog-aside img[src$='slider/19.webp'],.dialog-aside img[src$='dialogs/container.webp']{object-fit:contain;object-position:center;background:#263a2e}
