@@ -126,7 +126,32 @@ TECH_POPUPS.making_moiki.content = `<p>В этом видеокурсе я по�
 TECH_POPUPS.learning_cex.title = 'Индивидуальное обучение';
 TECH_POPUPS.learning_cex.content = `<p>Вы можете приехать ко мне в мастерскую или пригласить меня к себе. Вместе разберём вашу задачу и пройдём весь процесс: от изготовления формы до готового изделия.</p><h3>Как проходит обучение</h3><p>Заранее подберём и закажем материалы. На практике я покажу каждый этап, помогу разобраться с оборудованием и поделюсь рабочими приёмами. По моему опыту, для начального обучения обычно достаточно 6–8 дней.</p><p>Напишите мне, чтобы обсудить вашу идею, место проведения и стоимость.</p>`;
 const dialogTitles = {making_umivalnik:'Изделия под мрамор и малахит', lityo_pvx:'Эластичные формы из ПВХ', gibkiy_kamen:'Гибкий камень', making_podoshvi:'Подошвы и пресс-формы', razduv_emkosti:'Формы для пластиковых ёмкостей', pilnik_shrusa:'Полиуретановые детали'};
-const dialogImages = {making_moiki:'newworks_slider/2.webp', making_umivalnik:'newworks_slider/8.webp', lityo_pvx:'whatudo/3.webp', gibkiy_kamen:'whatudo/6.webp', learning_cex:'master-video.webp'};
+const dialogImages = {
+  '3d_developing': ['dialogs/3d.webp', 'Иллюстрация · 3D-моделирование'],
+  izdeliya: ['newworks_slider/2.webp', 'Изделия мастерской'],
+  sculptures: ['slider/19.webp', 'Скульптура из искусственного камня'],
+  formovka: ['whatudo/3.webp', 'Формы и матрицы'],
+  pressforms: ['dialogs/shoe.webp', 'Иллюстрация · пресс-формы для обуви'],
+  making_moiki: ['newworks_slider/2.webp', 'Раковина из искусственного камня'],
+  making_umivalnik: ['newworks_slider/23.webp', 'Фактура искусственного камня'],
+  lityo_pvx: ['dialogs/pvc.webp', 'Иллюстрация · эластичная форма'],
+  gibkiy_kamen: ['dialogs/flex.webp', 'Иллюстрация · гибкий камень'],
+  making_podoshvi: ['dialogs/shoe.webp', 'Иллюстрация · пресс-формы для обуви'],
+  razduv_emkosti: ['dialogs/container.webp', 'Иллюстрация · форма для ёмкостей'],
+  pilnik_shrusa: ['dialogs/poly.webp', 'Иллюстрация · полиуретановые детали'],
+  learning_cex: ['master-video.webp', 'Обучение в мастерской'],
+};
+
+function setDialogVisual(dialog, id) {
+  const [path, caption] = dialogImages[id] || ['workshop-hands-wide.webp', 'Работа мастерской'];
+  const prefix = dialog.id === 'info-dialog' ? 'info' : 'tech';
+  const image = `img/optimized/${path}`;
+  document.getElementById(`${prefix}-dialog-image`).src = image;
+  const visual = document.getElementById(`${prefix}-dialog-visual`);
+  visual.src = image;
+  visual.alt = caption;
+  document.getElementById(`${prefix}-dialog-caption`).textContent = caption;
+}
 
 // Short descriptions keep the complete offer visible in a single dialog.
 const infoSummaries = {
@@ -464,6 +489,7 @@ function initDialogs() {
       const summary = infoSummaries[id];
       infoTitle.textContent = summary?.[0] || data.title;
       infoBody.textContent = summary?.[1] || data.text;
+      setDialogVisual(infoDialog, id);
       infoDialog.showModal();
     });
   });
@@ -476,7 +502,7 @@ function initDialogs() {
       if (!data) return;
       techTitle.textContent = dialogTitles[id] || data.title;
       document.getElementById("tech-dialog-eyebrow").textContent = id === "learning_cex" ? "ЛИЧНОЕ ОБУЧЕНИЕ · ВАДИМ ЛИСИЦЫН" : "АВТОРСКИЙ ВИДЕОКУРС · ВАДИМ ЛИСИЦЫН";
-      document.getElementById("tech-dialog-image").src = `img/optimized/${dialogImages[id] || "workshop-hands.webp"}`;
+      setDialogVisual(techDialog, id);
       techBody.textContent = techSummaries[id] || data.content;
       techYtText.textContent = 'Смотреть на YouTube';
       techYtLink.setAttribute('href', data.linkUrl);

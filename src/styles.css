@@ -58,3 +58,17 @@ dialog.modal-dialog{width:min(1080px,calc(100% - 48px));max-width:none;height:mi
 .dialog-messengers{display:flex;gap:8px;margin:20px 22px 13px}
 .dialog-messengers .dialog-contact-button{flex:1;min-width:0;margin:0;padding:12px 4px}
 .dialog-mobile-contact a+a{margin-left:26px}
+
+/* Editorial imagery for each topic, within the existing dialog. */
+.dialog-body{grid-template-columns:minmax(0,1fr) 245px}
+.dialog-main{display:flex;flex-direction:column;align-items:stretch;min-width:0}
+.dialog-visual{position:relative;overflow:hidden;margin:clamp(14px,2vh,22px) 0 0;height:clamp(115px,25vh,220px);background:#dce3db}
+.dialog-visual img{width:100%;height:100%;object-fit:cover;object-position:center}
+.dialog-visual figcaption{position:absolute;left:0;bottom:0;background:#f7f7f0;color:#3b5241;padding:8px 12px;font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.dialog-videos{margin-top:16px;padding-top:12px}
+.dialog-aside img{object-fit:cover}
+@media(max-height:700px) and (min-width:701px){.dialog-visual{height:clamp(85px,16vh,125px);margin-top:12px}.dialog-videos{margin-top:10px;padding-top:8px}.dialog-scroll{padding-top:16px;padding-bottom:12px}.dialog-aside img{height:75px}.dialog-aside p{font-size:24px;margin:12px 18px 4px}.dialog-aside>span{margin:0 18px;line-height:1.4}.dialog-messengers{margin:12px 18px 8px}.dialog-contact-link{margin:6px 18px}.dialog-aside{padding-bottom:12px}}
+@media(max-width:700px){.dialog-visual{display:none}}
+@media(max-width:700px) and (min-height:760px){.dialog-visual{display:block;height:100px;margin-top:14px}.dialog-visual figcaption{padding:5px 8px;font-size:9px}.dialog-videos{margin-top:10px;padding-top:9px}}
+
+.dialog-visual img[src$='dialogs/3d.webp']{object-fit:contain;background:#252b27}
