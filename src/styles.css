@@ -136,3 +136,16 @@ dialog.modal-dialog{width:min(1080px,calc(100% - 48px));max-width:none;height:mi
 .primary-button:hover,.dialog-contact-button:hover{box-shadow:inset 0 -3px var(--brand-green)}
 a:focus-visible,button:focus-visible{outline:2px solid #268e13;outline-offset:4px}
 .site-header a:focus-visible,.footer a:focus-visible,.hero a:focus-visible{outline-color:var(--brand-green)}
+
+/* Gallery controls echo the workshop's dark green and original mark. */
+.gallery__arrow{display:grid;place-items:center;width:52px;height:52px;border:1px solid #f8f7f180;border-radius:50%;background:rgba(35,57,45,.88);color:#fff;transition:background .2s,border-color .2s}
+.gallery__arrow:hover{background:#263a2e;border-color:var(--brand-green)}
+.gallery__arrow:before,.gallery__arrow:after{content:'';position:absolute;display:block}
+.gallery__arrow:before{width:19px;height:1px;background:currentColor}
+.gallery__arrow:after{width:8px;height:8px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg);right:16px}
+.gallery__arrow--prev:after{transform:rotate(-135deg);left:16px;right:auto}
+.gallery__shaft.is-animating{transition:transform .65s cubic-bezier(.22,.61,.36,1)}
+.gallery__autoplay{display:inline-block;margin:15px 0 0 24px;padding:0 0 3px;border:0;border-bottom:1px solid var(--brand-green);background:transparent;color:#344e3d;font-size:13px;font-weight:600}
+@media(max-width:700px){.gallery__arrow{width:42px;height:42px}.gallery__arrow--prev{left:12px}.gallery__arrow--next{right:12px}.gallery__arrow:after{right:12px}.gallery__arrow--prev:after{left:12px;right:auto}.gallery__autoplay{margin-left:16px}}
+@media(prefers-reduced-motion:reduce){.gallery__shaft.is-animating,.gallery__arrow{transition:none}}
+.gallery__arrow--prev:before,.gallery__arrow--next:before{content:"";font-size:0}

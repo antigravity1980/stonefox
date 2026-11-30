@@ -263,8 +263,35 @@ function initGallery(root, slides, navMode) {
   fullPhoto.rel = 'noopener noreferrer';
   fullPhoto.textContent = 'Открыть фото целиком';
   root.appendChild(fullPhoto);
+  const autoplayButton = document.createElement('button');
+  autoplayButton.type = 'button';
+  autoplayButton.className = 'gallery__autoplay';
+  root.appendChild(autoplayButton);
   let activeIndex = 0;
   let isAnimating = false;
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let autoplayEnabled = !motionPreference.matches;
+  let visible = false;
+  let hovered = false;
+  let timer;
+  function syncAutoplay() {
+    clearTimeout(timer);
+    autoplayButton.textContent = autoplayEnabled ? 'Пауза слайд-шоу' : 'Включить слайд-шоу';
+    autoplayButton.setAttribute('aria-pressed', String(autoplayEnabled));
+    if (autoplayEnabled && visible && !hovered && !document.hidden && !root.contains(document.activeElement) && !document.querySelector('dialog[open]')) {
+      timer = setTimeout(() => { if (!document.querySelector('dialog[open]')) goStep(1); syncAutoplay(); }, 6500);
+    }
+  }
+  autoplayButton.addEventListener('click', () => { autoplayEnabled = !autoplayEnabled; syncAutoplay(); });
+  root.addEventListener('pointerenter', (event) => { if (event.pointerType !== 'touch') { hovered = true; syncAutoplay(); } });
+  root.addEventListener('pointerleave', () => { hovered = false; syncAutoplay(); });
+  root.addEventListener('focusin', syncAutoplay);
+  root.addEventListener('focusout', () => setTimeout(syncAutoplay, 0));
+  document.addEventListener('visibilitychange', syncAutoplay);
+  document.addEventListener('close', syncAutoplay, true);
+  motionPreference.addEventListener('change', (event) => { if (event.matches) autoplayEnabled = false; syncAutoplay(); });
+  const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; syncAutoplay(); }, { threshold: 0.25 });
+  observer.observe(stage);
   const wrapIndex = (i) => ((i % slides.length) + slides.length) % slides.length;
 
   const frameSlots = [-1, 0, 1].map((pos) => {
@@ -391,7 +418,7 @@ function initGallery(root, slides, navMode) {
         shaft.removeEventListener('transitionend', onDone);
         finishTransition(nextIdx);
       }
-    }, 360);
+    }, 750);
   }
 
   function goTo(index) {
