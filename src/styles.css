@@ -49,3 +49,12 @@ dialog.modal-dialog{width:min(1080px,calc(100% - 48px));max-width:none;height:mi
 /* Preserve the full photograph, including the craftsman's hands. */
 .hero-photo{object-fit:contain;object-position:right center}
 @media(max-width:700px){.hero-photo{object-position:center top}.hero-shade{background:linear-gradient(0deg,#142016 18%,rgba(20,29,22,.9) 55%,rgba(20,29,22,.08) 100%)}}
+
+/* Equal contact options in the footer and dialogs. */
+.footer-messengers{display:flex;flex-wrap:wrap;gap:12px}
+.footer-messengers .light-button{margin:0}
+.footer-messengers .telegram-button{background:transparent;color:#f6f6ef;border-color:#a9b9ab}
+.footer-messengers .telegram-button:hover{background:#f6f6ef;color:#263a2e}
+.dialog-messengers{display:flex;gap:8px;margin:20px 22px 13px}
+.dialog-messengers .dialog-contact-button{flex:1;min-width:0;margin:0;padding:12px 4px}
+.dialog-mobile-contact a+a{margin-left:26px}
