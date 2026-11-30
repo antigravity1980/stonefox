@@ -515,22 +515,6 @@ function initVideoPlayer() {
   const video = document.querySelector('.video-wrap video');
   if (!video) return;
   video.setAttribute('aria-label', 'Видеопрезентация мастерской');
-  const poster = video.dataset.poster;
-  if (poster) {
-    const revealPoster = () => {
-      if (!video.poster) video.poster = poster;
-    };
-    if ('IntersectionObserver' in window) {
-      const posterObserver = new IntersectionObserver((entries, observer) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        revealPoster();
-        observer.disconnect();
-      }, { rootMargin: '300px 0px' });
-      posterObserver.observe(video);
-    } else {
-      revealPoster();
-    }
-  }
   const player = document.createElement('div');
   player.className = 'video-player';
   video.before(player);
