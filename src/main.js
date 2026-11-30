@@ -1,14 +1,5 @@
-import '@fontsource/cormorant-garamond/cyrillic-400.css';
-import '@fontsource/cormorant-garamond/cyrillic-500.css';
-import '@fontsource/cormorant-garamond/latin-400.css';
-import '@fontsource/cormorant-garamond/latin-500.css';
-import '@fontsource/manrope/cyrillic-400.css';
-import '@fontsource/manrope/cyrillic-500.css';
-import '@fontsource/manrope/cyrillic-600.css';
-import '@fontsource/manrope/cyrillic-700.css';
-import '@fontsource/manrope/latin-400.css';
-import '@fontsource/manrope/latin-600.css';
-import '@fontsource/manrope/latin-700.css';
+import '@fontsource-variable/cormorant-garamond';
+import '@fontsource-variable/manrope';
 import './styles.css';
 
 const MY_WORKS_SLIDES = [
@@ -23,6 +14,29 @@ const NEW_WORKS_SLIDES = Array.from({ length: 24 }, (_, idx) => idx + 1).filter(
   src: `img/optimized/gallery-logo/newworks_slider/${num}.webp`,
   alt: `Новая работа ${idx + 1}`,
 }));
+
+function setResponsiveGalleryImage(img, src) {
+  const smallSrc = src.replace(/\.webp$/, '-640.webp');
+  const mediumSrc = src.replace(/\.webp$/, '-1200.webp');
+  img.src = src;
+  img.srcset = `${smallSrc} 640w, ${mediumSrc} 1200w, ${src} 1447w`;
+  img.sizes = '(max-width: 700px) calc(100vw - 40px), (max-width: 1000px) 90vw, 1320px';
+  img.width = 1447;
+  img.height = 1087;
+}
+
+function initGalleryWhenVisible(root, slides, navMode) {
+  if (!('IntersectionObserver' in window)) {
+    initGallery(root, slides, navMode);
+    return;
+  }
+  const observer = new IntersectionObserver((entries, observer) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    initGallery(root, slides, navMode);
+  }, { rootMargin: '500px 0px' });
+  observer.observe(root);
+}
 
 const INFO_POPUPS = {
   formovka: {
@@ -146,8 +160,13 @@ function setDialogVisual(dialog, id) {
   const [path, caption] = dialogImages[id] || ['workshop-hands-wide.webp', 'Работа мастерской'];
   const prefix = dialog.id === 'info-dialog' ? 'info' : 'tech';
   const image = `img/optimized/${path}`;
-  document.getElementById(`${prefix}-dialog-image`).src = image;
+  const asideImage = document.getElementById(`${prefix}-dialog-image`);
+  asideImage.src = image;
+  asideImage.loading = 'lazy';
+  asideImage.decoding = 'async';
   const visual = document.getElementById(`${prefix}-dialog-visual`);
+  visual.loading = 'lazy';
+  visual.decoding = 'async';
   const mainImages = {
     '3d_developing': 'dialogs/3d.webp',
     sculptures: 'slider/19.webp',
@@ -314,6 +333,7 @@ function initGallery(root, slides, navMode) {
     img.decoding = 'async';
     // Adjacent frames must be ready before a transition starts.
     img.loading = 'eager';
+    img.fetchPriority = pos === 0 ? 'high' : 'low';
     slide.appendChild(img);
     shaft.appendChild(slide);
     return { slide, img };
@@ -328,16 +348,15 @@ function initGallery(root, slides, navMode) {
       slide.setAttribute('aria-label', `${slideIdx + 1} из ${slides.length}`);
       slide.setAttribute('aria-hidden', slotIdx === 1 ? 'false' : 'true');
       if (img.getAttribute('src') !== item.src) {
-        img.src = item.src;
+        setResponsiveGalleryImage(img, item.src);
       }
       img.alt = item.alt;
     });
   }
 
   slides.forEach((item, idx) => {
-    const marker = document.createElement('div');
-    marker.setAttribute('role', 'button');
-    marker.tabIndex = 0;
+    const marker = document.createElement('button');
+    marker.type = 'button';
     marker.setAttribute('aria-label', `Перейти к фото ${idx + 1}`);
     if (idx === 0) marker.setAttribute('aria-current', 'true');
 
@@ -359,14 +378,7 @@ function initGallery(root, slides, navMode) {
       marker.appendChild(dot);
     }
 
-    const activate = () => goTo(idx);
-    marker.addEventListener('click', activate);
-    marker.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        activate();
-      }
-    });
+    marker.addEventListener('click', () => goTo(idx));
     navShaft.appendChild(marker);
   });
 
@@ -502,6 +514,23 @@ function initGallery(root, slides, navMode) {
 function initVideoPlayer() {
   const video = document.querySelector('.video-wrap video');
   if (!video) return;
+  video.setAttribute('aria-label', 'Видеопрезентация мастерской');
+  const poster = video.dataset.poster;
+  if (poster) {
+    const revealPoster = () => {
+      if (!video.poster) video.poster = poster;
+    };
+    if ('IntersectionObserver' in window) {
+      const posterObserver = new IntersectionObserver((entries, observer) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        revealPoster();
+        observer.disconnect();
+      }, { rootMargin: '300px 0px' });
+      posterObserver.observe(video);
+    } else {
+      revealPoster();
+    }
+  }
   const player = document.createElement('div');
   player.className = 'video-player';
   video.before(player);
@@ -529,9 +558,11 @@ function initVideoPlayer() {
     time.textContent = `${formatTime(video.currentTime)} / ${formatTime(video.duration)}`;
     seek.value = video.duration ? String(Math.round(video.currentTime / video.duration * 1000)) : '0';
     seek.style.setProperty('--progress', `${Number(seek.value) / 10}%`);
+    seek.setAttribute('aria-valuetext', video.duration ? `${formatTime(video.currentTime)} из ${formatTime(video.duration)}` : '0:00');
     mute.setAttribute('aria-label', video.muted || video.volume === 0 ? 'Включить звук' : 'Выключить звук');
     mute.classList.toggle('is-muted', video.muted || video.volume === 0);
     volume.value = video.muted ? '0' : String(video.volume);
+    volume.setAttribute('aria-valuetext', `${Math.round((video.muted ? 0 : video.volume) * 100)}%`);
   };
   const togglePlayback = () => { if (video.paused) video.play().catch(() => { video.controls = true; player.classList.remove('is-custom'); }); else video.pause(); };
   toggle.addEventListener('click', togglePlayback);
@@ -547,7 +578,7 @@ function initVideoPlayer() {
     else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
   });
   document.addEventListener('fullscreenchange', () => fullscreen.setAttribute('aria-label', document.fullscreenElement === player ? 'Выйти из полного экрана' : 'На весь экран'));
-  ['play', 'pause', 'timeupdate', 'durationchange', 'volumechange', 'ended'].forEach((event) => video.addEventListener(event, update));
+  ['play', 'pause', 'timeupdate', 'durationchange', 'loadedmetadata', 'volumechange', 'ended'].forEach((event) => video.addEventListener(event, update));
   player.classList.add('is-custom');
   video.controls = false;
   update();
@@ -640,12 +671,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const worksGallery = document.querySelector('#myworks [data-gallery]');
   if (worksGallery) {
-    initGallery(worksGallery, MY_WORKS_SLIDES, 'dots');
+    initGalleryWhenVisible(worksGallery, MY_WORKS_SLIDES, 'dots');
   }
 
   const newWorksGallery = document.querySelector('#gallery [data-gallery]');
   if (newWorksGallery) {
-    initGallery(newWorksGallery, NEW_WORKS_SLIDES, 'dots');
+    initGalleryWhenVisible(newWorksGallery, NEW_WORKS_SLIDES, 'dots');
   }
 
   initDialogs();
