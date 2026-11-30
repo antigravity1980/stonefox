@@ -15,12 +15,12 @@ const MY_WORKS_SLIDES = [
   1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
   13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
 ].map((num, idx) => ({
-  src: `img/optimized/slider/${num}.webp`,
+  src: `img/optimized/gallery-logo/slider/${num}.webp`,
   alt: `Работа ${idx + 1}`,
 }));
 
 const NEW_WORKS_SLIDES = Array.from({ length: 24 }, (_, idx) => idx + 1).filter((num) => num !== 21).map((num, idx) => ({
-  src: `img/optimized/newworks_slider/${num}.webp`,
+  src: `img/optimized/gallery-logo/newworks_slider/${num}.webp`,
   alt: `Новая работа ${idx + 1}`,
 }));
 
