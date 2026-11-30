@@ -84,3 +84,14 @@ dialog.modal-dialog{width:min(1080px,calc(100% - 48px));max-width:none;height:mi
 @media(max-height:700px) and (min-width:701px){.dialog-visual{width:min(100%, 40vh, 400px);height:auto;aspect-ratio:4 / 3}}
 @media(max-width:700px) and (min-height:760px){.dialog-visual{width:min(100%, 30vh, 320px);height:auto;aspect-ratio:4 / 3}}
 
+
+/* A large photograph anchors the offer; text and video sit beside it. */
+@media(min-width:901px) and (min-height:650px){
+ .dialog-main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(190px,.65fr);grid-template-rows:auto 1fr;gap:0 24px;align-items:start}
+ .dialog-prose{grid-column:2;grid-row:1}
+ .dialog-visual{grid-column:1;grid-row:1 / span 2;width:100%;height:auto;aspect-ratio:4 / 3;margin:0}
+ .dialog-videos{grid-column:2;grid-row:2;align-self:start}
+ .dialog-visual img[src]{object-fit:cover;object-position:center;background:none}
+}
+
+
