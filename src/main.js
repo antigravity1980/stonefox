@@ -127,9 +127,9 @@ TECH_POPUPS.learning_cex.title = 'Индивидуальное обучение'
 TECH_POPUPS.learning_cex.content = `<p>Вы можете приехать ко мне в мастерскую или пригласить меня к себе. Вместе разберём вашу задачу и пройдём весь процесс: от изготовления формы до готового изделия.</p><h3>Как проходит обучение</h3><p>Заранее подберём и закажем материалы. На практике я покажу каждый этап, помогу разобраться с оборудованием и поделюсь рабочими приёмами. По моему опыту, для начального обучения обычно достаточно 6–8 дней.</p><p>Напишите мне, чтобы обсудить вашу идею, место проведения и стоимость.</p>`;
 const dialogTitles = {making_umivalnik:'Изделия под мрамор и малахит', lityo_pvx:'Эластичные формы из ПВХ', gibkiy_kamen:'Гибкий камень', making_podoshvi:'Подошвы и пресс-формы', razduv_emkosti:'Формы для пластиковых ёмкостей', pilnik_shrusa:'Полиуретановые детали'};
 const dialogImages = {
-  '3d_developing': ['dialogs/3d.webp', 'Иллюстрация · 3D-моделирование'],
+  '3d_developing': ['dialogs/3d-wide.webp', 'Иллюстрация · 3D-моделирование'],
   izdeliya: ['newworks_slider/2.webp', 'Изделия мастерской'],
-  sculptures: ['slider/19.webp', 'Скульптура из искусственного камня'],
+  sculptures: ['dialogs/sculpture-wide.webp', 'Скульптура из искусственного камня'],
   formovka: ['whatudo/3.webp', 'Формы и матрицы'],
   pressforms: ['dialogs/shoe.webp', 'Иллюстрация · пресс-формы для обуви'],
   making_moiki: ['newworks_slider/2.webp', 'Раковина из искусственного камня'],
@@ -137,9 +137,9 @@ const dialogImages = {
   lityo_pvx: ['dialogs/pvc.webp', 'Иллюстрация · эластичная форма'],
   gibkiy_kamen: ['dialogs/flex.webp', 'Иллюстрация · гибкий камень'],
   making_podoshvi: ['dialogs/shoe.webp', 'Иллюстрация · пресс-формы для обуви'],
-  razduv_emkosti: ['dialogs/container.webp', 'Иллюстрация · форма для ёмкостей'],
+  razduv_emkosti: ['dialogs/container-wide.webp', 'Иллюстрация · форма для ёмкостей'],
   pilnik_shrusa: ['dialogs/poly.webp', 'Иллюстрация · полиуретановые детали'],
-  learning_cex: ['master-video.webp', 'Обучение в мастерской'],
+  learning_cex: ['dialogs/master-wide.webp', 'Обучение в мастерской'],
 };
 
 function setDialogVisual(dialog, id) {
